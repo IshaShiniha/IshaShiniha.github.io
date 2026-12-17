@@ -192,6 +192,10 @@
               Contact Me
               <i class="fa-regular fa-envelope text-xs"></i>
             </a>
+            <a href="Isha_Shiniha_ATS_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl glass-card border-cyan-400/35 text-cyan-300 font-semibold text-sm sm:text-base hover:bg-cyan-500/15 hover:border-cyan-400 transition-all flex items-center gap-2">
+              <i class="fa-regular fa-file-pdf text-sm"></i>
+              Resume
+            </a>
           </div>
 
           <!-- Social Links -->
@@ -605,6 +609,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+              <a href="https://github.com/rathishr-06/Project-SLM" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-medium flex items-center gap-2 transition-colors">
+                <i class="fa-brands fa-github"></i> GitHub
+              </a>
               <span class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-medium flex items-center gap-2">
                 <i class="fa-solid fa-circle-check"></i> 4/4 pytest Passing
               </span>
@@ -818,7 +826,8 @@
     });
 
     // 6. Certificates Data & Interactive Modal Viewer
-    // Tip: To permanently attach a certificate image or PDF, set `fileUrl: "path/to/certificate.png"` or `.pdf`
+    // Place certificate files in a `certificates/` folder in your GitHub repo (e.g., `./certificates/nptel-hci.pdf`)
+    // so they persist across refreshes for everyone; if missing, it gracefully shows the styled card.
     const certificates = [
       {
         id: 'class-topper',
@@ -828,7 +837,7 @@
         icon: 'fa-trophy',
         colorClass: 'bg-amber-500/15 text-amber-400',
         borderClass: 'border-amber-400/30',
-        fileUrl: ''
+        fileUrl: './certificates/class-topper.pdf'
       },
       {
         id: 'nptel-hci',
@@ -838,7 +847,7 @@
         icon: 'fa-award',
         colorClass: 'bg-cyan-500/15 text-cyan-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/nptel-hci.pdf'
       },
       {
         id: 'nptel-llms',
@@ -848,7 +857,7 @@
         icon: 'fa-microchip',
         colorClass: 'bg-rose-500/15 text-rose-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/nptel-llms.pdf'
       },
       {
         id: 'ibm-ml',
@@ -858,7 +867,7 @@
         icon: 'fa-certificate',
         colorClass: 'bg-indigo-500/15 text-indigo-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/ibm-ml.pdf'
       },
       {
         id: 'ibm-py-ds',
@@ -868,7 +877,7 @@
         icon: 'fa-certificate',
         colorClass: 'bg-purple-500/15 text-purple-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/ibm-py-ds.pdf'
       },
       {
         id: 'ms-cv-azure',
@@ -878,7 +887,7 @@
         icon: 'fa-eye',
         colorClass: 'bg-sky-500/15 text-sky-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/ms-cv-azure.pdf'
       },
       {
         id: 'chatfuel-bot',
@@ -888,7 +897,7 @@
         icon: 'fa-comments',
         colorClass: 'bg-teal-500/15 text-teal-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/chatfuel-bot.pdf'
       },
       {
         id: 'infosys-nlp',
@@ -898,7 +907,7 @@
         icon: 'fa-language',
         colorClass: 'bg-emerald-500/15 text-emerald-400',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/infosys-nlp.pdf'
       },
       {
         id: 'infosys-ml',
@@ -908,7 +917,7 @@
         icon: 'fa-brain',
         colorClass: 'bg-indigo-500/15 text-indigo-300',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/infosys-ml.pdf'
       },
       {
         id: 'infosys-py',
@@ -918,7 +927,7 @@
         icon: 'fa-code',
         colorClass: 'bg-cyan-500/15 text-cyan-300',
         borderClass: '',
-        fileUrl: ''
+        fileUrl: './certificates/infosys-py.pdf'
       }
     ];
 
@@ -965,27 +974,57 @@
       });
     }
 
-    function updateModalPreview(cert) {
+    function showStyledFallback(cert) {
+      modalImg.classList.add('hidden');
+      modalPdf.classList.add('hidden');
+      modalPreviewIcon.className = `fa-solid ${cert.icon} text-3xl`;
+      modalPreviewTitle.textContent = cert.title;
+      modalPreviewIssuer.textContent = cert.issuer;
+      modalPreviewDate.textContent = cert.date;
+      modalDefaultPreview.classList.remove('hidden');
+    }
+
+    async function updateModalPreview(cert) {
       modalImg.classList.add('hidden');
       modalPdf.classList.add('hidden');
       modalDefaultPreview.classList.add('hidden');
       resetBtn.classList.add('hidden');
 
-      if (cert.fileUrl) {
-        if (cert.fileUrl.toLowerCase().endsWith('.pdf') || cert.fileType === 'application/pdf') {
-          modalPdf.src = cert.fileUrl;
-          modalPdf.classList.remove('hidden');
-        } else {
-          modalImg.src = cert.fileUrl;
-          modalImg.classList.remove('hidden');
-        }
+      const isUploadedSessionFile = Boolean(cert.fileUrl && cert.fileUrl.startsWith('blob:'));
+      if (isUploadedSessionFile) {
         resetBtn.classList.remove('hidden');
+      }
+
+      if (!cert.fileUrl) {
+        showStyledFallback(cert);
+        return;
+      }
+
+      const isPdf = cert.fileUrl.toLowerCase().endsWith('.pdf') || cert.fileType === 'application/pdf';
+
+      if (isPdf) {
+        // Verify file exists before embedding PDF so missing files fall back gracefully
+        if (!isUploadedSessionFile) {
+          try {
+            const res = await fetch(cert.fileUrl, { method: 'HEAD' });
+            if (!res.ok) {
+              showStyledFallback(cert);
+              return;
+            }
+          } catch (err) {
+            showStyledFallback(cert);
+            return;
+          }
+        }
+        modalPdf.src = cert.fileUrl;
+        modalPdf.classList.remove('hidden');
       } else {
-        modalPreviewIcon.className = `fa-solid ${cert.icon} text-3xl`;
-        modalPreviewTitle.textContent = cert.title;
-        modalPreviewIssuer.textContent = cert.issuer;
-        modalPreviewDate.textContent = cert.date;
-        modalDefaultPreview.classList.remove('hidden');
+        modalImg.onerror = () => showStyledFallback(cert);
+        modalImg.onload = () => {
+          modalDefaultPreview.classList.add('hidden');
+          modalImg.classList.remove('hidden');
+        };
+        modalImg.src = cert.fileUrl;
       }
     }
 
@@ -1030,7 +1069,10 @@
     resetBtn.addEventListener('click', () => {
       const cert = certificates.find(c => c.id === activeCertId);
       if (!cert) return;
-      cert.fileUrl = '';
+      if (cert.fileUrl && cert.fileUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(cert.fileUrl);
+      }
+      cert.fileUrl = `./certificates/${cert.id}.pdf`;
       cert.fileType = '';
       updateModalPreview(cert);
     });
