@@ -826,8 +826,8 @@
     });
 
     // 6. Certificates Data & Interactive Modal Viewer
-    // Place certificate files in a `certificates/` folder in your GitHub repo (e.g., `./certificates/nptel-hci.pdf`)
-    // so they persist across refreshes for everyone; if missing, it gracefully shows the styled card.
+    // Certificate PDFs are stored in the repository root (e.g., `./nptel-hci.pdf`)
+    // so they persist across refreshes for everyone; if a file fails to load, it falls back to the styled card.
     const certificates = [
       {
         id: 'class-topper',
@@ -837,7 +837,7 @@
         icon: 'fa-trophy',
         colorClass: 'bg-amber-500/15 text-amber-400',
         borderClass: 'border-amber-400/30',
-        fileUrl: './certificates/class-topper.pdf'
+        fileUrl: './class-topper.pdf'
       },
       {
         id: 'nptel-hci',
@@ -847,7 +847,7 @@
         icon: 'fa-award',
         colorClass: 'bg-cyan-500/15 text-cyan-400',
         borderClass: '',
-        fileUrl: './certificates/nptel-hci.pdf'
+        fileUrl: './nptel-hci.pdf'
       },
       {
         id: 'nptel-llms',
@@ -857,7 +857,7 @@
         icon: 'fa-microchip',
         colorClass: 'bg-rose-500/15 text-rose-400',
         borderClass: '',
-        fileUrl: './certificates/nptel-llms.pdf'
+        fileUrl: './nptel-llms.pdf'
       },
       {
         id: 'ibm-ml',
@@ -867,7 +867,7 @@
         icon: 'fa-certificate',
         colorClass: 'bg-indigo-500/15 text-indigo-400',
         borderClass: '',
-        fileUrl: './certificates/ibm-ml.pdf'
+        fileUrl: './ibm-ml.pdf'
       },
       {
         id: 'ibm-py-ds',
@@ -877,7 +877,7 @@
         icon: 'fa-certificate',
         colorClass: 'bg-purple-500/15 text-purple-400',
         borderClass: '',
-        fileUrl: './certificates/ibm-py-ds.pdf'
+        fileUrl: './ibm-py-ds.pdf'
       },
       {
         id: 'ms-cv-azure',
@@ -887,7 +887,7 @@
         icon: 'fa-eye',
         colorClass: 'bg-sky-500/15 text-sky-400',
         borderClass: '',
-        fileUrl: './certificates/ms-cv-azure.pdf'
+        fileUrl: './ms-cv-azure.pdf'
       },
       {
         id: 'chatfuel-bot',
@@ -897,7 +897,7 @@
         icon: 'fa-comments',
         colorClass: 'bg-teal-500/15 text-teal-400',
         borderClass: '',
-        fileUrl: './certificates/chatfuel-bot.pdf'
+        fileUrl: './chatfuel-bot.pdf'
       },
       {
         id: 'infosys-nlp',
@@ -907,7 +907,7 @@
         icon: 'fa-language',
         colorClass: 'bg-emerald-500/15 text-emerald-400',
         borderClass: '',
-        fileUrl: './certificates/infosys-nlp.pdf'
+        fileUrl: './infosys-nlp.pdf'
       },
       {
         id: 'infosys-ml',
@@ -917,7 +917,7 @@
         icon: 'fa-brain',
         colorClass: 'bg-indigo-500/15 text-indigo-300',
         borderClass: '',
-        fileUrl: './certificates/infosys-ml.pdf'
+        fileUrl: './infosys-ml.pdf'
       },
       {
         id: 'infosys-py',
@@ -927,7 +927,7 @@
         icon: 'fa-code',
         colorClass: 'bg-cyan-500/15 text-cyan-300',
         borderClass: '',
-        fileUrl: './certificates/infosys-py.pdf'
+        fileUrl: './infosys-py.pdf'
       }
     ];
 
@@ -977,6 +977,7 @@
     function showStyledFallback(cert) {
       modalImg.classList.add('hidden');
       modalPdf.classList.add('hidden');
+      modalPdf.src = '';
       modalPreviewIcon.className = `fa-solid ${cert.icon} text-3xl`;
       modalPreviewTitle.textContent = cert.title;
       modalPreviewIssuer.textContent = cert.issuer;
@@ -1003,7 +1004,6 @@
       const isPdf = cert.fileUrl.toLowerCase().endsWith('.pdf') || cert.fileType === 'application/pdf';
 
       if (isPdf) {
-        // Verify file exists before embedding PDF so missing files fall back gracefully
         if (!isUploadedSessionFile) {
           try {
             const res = await fetch(cert.fileUrl, { method: 'HEAD' });
@@ -1072,7 +1072,7 @@
       if (cert.fileUrl && cert.fileUrl.startsWith('blob:')) {
         URL.revokeObjectURL(cert.fileUrl);
       }
-      cert.fileUrl = `./certificates/${cert.id}.pdf`;
+      cert.fileUrl = `./${cert.id}.pdf`;
       cert.fileType = '';
       updateModalPreview(cert);
     });
