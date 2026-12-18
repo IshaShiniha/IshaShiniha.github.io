@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,16 +7,15 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
           }
         }
       }
@@ -24,40 +23,43 @@
   </script>
   <style>
     :root {
-      --bg: #0e0b08;
-      --surface: #17130e;
-      --gold: #d4a853;
-      --border: rgba(212, 168, 83, 0.2);
+      --bg: #080d1a;
+      --surface: #0f172a;
+      --surface-hover: #131e36;
+      --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.14);
     }
     body {
       background-color: var(--bg);
-      color: #f5f1e8;
+      color: #f1f5f9;
       overflow-x: hidden;
     }
-    .editorial-bg {
+    .hero-bg {
       background:
-        radial-gradient(circle at 78% 35%, rgba(212, 168, 83, 0.14), transparent 38%),
-        linear-gradient(180deg, #0e0b08 0%, #130f0b 55%, #0c0907 100%);
+        radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.1), transparent 40%),
+        linear-gradient(180deg, #080d1a 0%, #0b1222 100%);
     }
-    .surface-card {
-      background: rgba(23, 19, 14, 0.85);
+    .glass-nav {
+      background: rgba(11, 18, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .surface-card:hover {
-      border-color: rgba(212, 168, 83, 0.5);
+    .card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+    }
+    .card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.42);
       transform: translateY(-2px);
     }
-    .pill-nav {
-      background: rgba(20, 16, 12, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-    }
     .filter-btn.active {
-      background: rgba(212, 168, 83, 0.16);
-      border-color: rgba(212, 168, 83, 0.7);
-      color: #f3d79c;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
     }
     .reveal {
       opacity: 0;
@@ -69,46 +71,46 @@
       transform: translateY(0);
     }
     ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0e0b08; }
-    ::-webkit-scrollbar-thumb { background: #3b3021; border-radius: 999px; }
+    ::-webkit-scrollbar-track { background: #080d1a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#d4a853]/25 selection:text-[#f8e7be]">
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-100">
 
   <!-- Navigation -->
   <header class="fixed top-4 inset-x-0 z-50 px-4">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <a href="#home" class="pill-nav rounded-full px-4 py-2 flex items-center gap-2.5 shrink-0">
-        <span class="w-7 h-7 rounded-full bg-[#d4a853] text-[#14100c] font-bold text-xs flex items-center justify-center">IS</span>
-        <span class="text-sm font-semibold text-[#f5f1e8]">Isha Shiniha</span>
+      <a href="#home" class="glass-nav rounded-full px-4 py-2 flex items-center gap-2.5 shrink-0">
+        <span class="w-7 h-7 rounded-full bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">IS</span>
+        <span class="text-sm font-semibold text-white">Isha Shiniha</span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 pill-nav rounded-full px-3 py-1.5 text-xs font-medium text-[#c9c0b1]">
-        <a href="#home" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Home</a>
-        <a href="#about" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">About</a>
-        <a href="#education" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Education</a>
-        <a href="#skills" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Skills</a>
-        <a href="#projects" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Projects</a>
-        <a href="#experience" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Experience</a>
-        <a href="#achievements" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Certifications</a>
-        <a href="#contact" class="px-3 py-1.5 rounded-full hover:text-[#f3d79c] hover:bg-white/5">Contact</a>
+      <nav class="hidden lg:flex items-center gap-1 glass-nav rounded-full px-3 py-1.5 text-xs font-medium text-slate-300">
+        <a href="#home" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Home</a>
+        <a href="#about" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">About</a>
+        <a href="#education" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Education</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Skills</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Projects</a>
+        <a href="#experience" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Experience</a>
+        <a href="#achievements" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Certifications</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full hover:text-sky-300 hover:bg-white/5 transition">Contact</a>
       </nav>
 
       <div class="hidden sm:flex items-center gap-2 shrink-0">
-        <a href="https://www.linkedin.com/in/isha-shiniha-m-4b87082b2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="pill-nav w-10 h-10 rounded-full flex items-center justify-center text-[#e6d5b0] hover:border-[#d4a853]">
+        <a href="https://www.linkedin.com/in/isha-shiniha-m-4b87082b2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass-nav w-10 h-10 rounded-full flex items-center justify-center text-slate-200 hover:text-sky-300 hover:border-sky-400/50 transition">
           <i class="fa-brands fa-linkedin-in text-sm"></i>
         </a>
-        <a href="https://github.com/IshaShiniha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="pill-nav w-10 h-10 rounded-full flex items-center justify-center text-[#e6d5b0] hover:border-[#d4a853]">
+        <a href="https://github.com/IshaShiniha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass-nav w-10 h-10 rounded-full flex items-center justify-center text-slate-200 hover:text-sky-300 hover:border-sky-400/50 transition">
           <i class="fa-brands fa-github text-sm"></i>
         </a>
       </div>
 
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden pill-nav w-10 h-10 rounded-full flex items-center justify-center text-[#e6d5b0]">
+      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden glass-nav w-10 h-10 rounded-full flex items-center justify-center text-slate-200">
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden mt-2 max-w-md mx-auto pill-nav rounded-2xl p-3 space-y-1 text-sm">
+    <div id="mobile-menu" class="hidden lg:hidden mt-2 max-w-md mx-auto glass-nav rounded-2xl p-3 space-y-1 text-sm">
       <a href="#home" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">Home</a>
       <a href="#about" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">About</a>
       <a href="#education" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">Education</a>
@@ -116,47 +118,53 @@
       <a href="#projects" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">Projects</a>
       <a href="#experience" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">Experience</a>
       <a href="#achievements" class="mobile-link block px-3 py-2 rounded-xl hover:bg-white/5">Certifications</a>
-      <a href="#contact" class="mobile-link block px-3 py-2 rounded-xl bg-[#d4a853] text-[#14100c] font-semibold text-center">Contact</a>
+      <a href="#contact" class="mobile-link block px-3 py-2 rounded-xl bg-sky-400 text-slate-950 font-semibold text-center">Contact</a>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
-    <section id="home" class="editorial-bg min-h-screen flex items-center pt-28 pb-16 px-5 sm:px-8 border-b border-[#d4a853]/15">
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-28 pb-16 px-5 sm:px-8 border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <p class="text-xs uppercase tracking-[0.28em] text-[#d4a853] font-medium">
-            Artificial Intelligence &amp; Machine Learning
+          <p class="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.22em] text-sky-400 font-semibold">
+            <span class="w-6 h-px bg-sky-400"></span>
+            Hello, I'm
           </p>
 
-          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-bold text-[#f7f4ed] tracking-tight leading-[1.08]">
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold text-white tracking-tight leading-[1.06]">
             Isha Shiniha M
           </h1>
 
-          <p class="text-base sm:text-xl text-[#dfd7c8] max-w-xl leading-relaxed">
-            B.E. CSE (AI &amp; ML) student focused on applied LLM systems, retrieval-grounded assistants, and reliable software engineering.
+          <p class="text-lg sm:text-2xl font-medium text-sky-300">
+            AI / ML &amp; LLM Systems Engineer
           </p>
 
-          <p class="text-sm text-[#a89f91]">
-            Tirunelveli, Tamil Nadu &bull; 8.99 CGPA &bull; Class Topper
+          <p class="text-sm text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-sky-400"></i>
+            Tirunelveli, India
+          </p>
+
+          <p class="text-base text-slate-300 max-w-xl leading-relaxed">
+            B.E. CSE (AI &amp; ML) student building practical AI applications, retrieval-grounded assistants, and reliable software systems.
           </p>
 
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="#projects" class="px-6 py-3.5 rounded-full bg-[#d4a853] hover:bg-[#e1ba6c] text-[#14100c] font-semibold text-sm transition inline-flex items-center gap-2">
-              View Projects <i class="fa-solid fa-arrow-right text-xs"></i>
+            <a href="#projects" class="px-6 py-3.5 rounded-full bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition inline-flex items-center gap-2">
+              Explore My Work <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
-            <a href="./Isha_Shiniha_ATS_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full surface-card text-[#f5f1e8] font-medium text-sm inline-flex items-center gap-2">
-              <i class="fa-regular fa-file-pdf text-[#d4a853]"></i> Resume
+            <a href="./Isha_Shiniha_ATS_Resume.pdf" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-full card text-white font-medium text-sm inline-flex items-center gap-2">
+              <i class="fa-solid fa-download text-sky-400 text-xs"></i> Download Resume
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex justify-center">
-          <div id="hero-portrait" class="w-full max-w-[380px] surface-card rounded-[2rem] p-2.5">
+          <div id="hero-portrait" class="w-full max-w-[375px] card rounded-[2rem] p-2.5 shadow-2xl shadow-sky-950/50">
             <img
               src="./isha_profile_photo.jpg"
               alt="Isha Shiniha M"
-              class="w-full aspect-[4/5] object-cover object-top rounded-[1.55rem]"
+              class="w-full aspect-[4/5] object-cover object-top rounded-[1.5rem]"
               onerror="document.getElementById('hero-portrait').classList.add('hidden');"
             />
           </div>
@@ -167,21 +175,21 @@
     <!-- About & Education -->
     <section id="about" class="py-20 px-5 sm:px-8 reveal">
       <div id="education" class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 surface-card rounded-2xl p-7 sm:p-9 space-y-4">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">About</p>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Engineering Practical AI</h2>
-          <p class="text-[#cfc6b7] leading-relaxed">
-            I design and build AI applications centered on accuracy, clean backend architecture, and real-world usability using Python, FastAPI, vector search, and structured evaluation.
+        <div class="lg:col-span-7 card rounded-2xl p-7 sm:p-9 space-y-4">
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">About</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Engineering Practical AI</h2>
+          <p class="text-slate-300 leading-relaxed">
+            I focus on designing clean, reliable AI applications powered by Python, modern machine learning, retrieval-augmented generation, and scalable backend engineering.
           </p>
         </div>
 
-        <div class="lg:col-span-5 surface-card rounded-2xl p-7 sm:p-9 space-y-3">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">Education</p>
+        <div class="lg:col-span-5 card rounded-2xl p-7 sm:p-9 space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">Education</p>
           <h3 class="text-xl font-bold text-white">B.E. CSE (AI &amp; ML)</h3>
-          <p class="text-sm text-[#cfc6b7]">Erode Sengunthar Engineering College &bull; Expected 2028</p>
-          <div class="pt-3 border-t border-[#d4a853]/15 flex items-center justify-between text-sm">
-            <span class="text-[#a89f91]">CGPA: <strong class="text-white">8.99 / 10</strong></span>
-            <span class="text-[#e1ba6c] font-medium">Class Topper</span>
+          <p class="text-sm text-slate-300">Erode Sengunthar Engineering College &bull; Expected 2028</p>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-sm">
+            <span class="text-slate-400">CGPA: <strong class="text-white">8.99 / 10</strong></span>
+            <span class="text-sky-300 font-medium">Class Topper</span>
           </div>
         </div>
       </div>
@@ -191,35 +199,35 @@
     <section id="projects" class="py-20 px-5 sm:px-8 reveal">
       <div class="max-w-7xl mx-auto">
         <div class="mb-10">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">Projects</p>
-          <h2 class="font-serif text-3xl font-bold text-white mt-1">Selected Work</h2>
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">Projects</p>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Selected Work</h2>
         </div>
 
         <div class="grid lg:grid-cols-2 gap-6">
-          <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+          <article class="card rounded-2xl p-7 flex flex-col justify-between">
             <div class="space-y-3">
-              <p class="text-xs uppercase tracking-widest text-[#d4a853]">RAG &amp; Backend System</p>
+              <p class="text-xs uppercase tracking-widest text-sky-400 font-medium">AI &amp; Backend System</p>
               <h3 class="text-2xl font-bold text-white">HAVOX.AI</h3>
-              <p class="text-sm text-[#cfc6b7] leading-relaxed">
+              <p class="text-sm text-slate-300 leading-relaxed">
                 Context-grounded academic assistant built with Python, FastAPI, ChromaDB, and SQL guardrails for reliable, source-backed responses.
               </p>
             </div>
-            <div class="flex flex-wrap gap-3 pt-6 mt-6 border-t border-[#d4a853]/15">
-              <a href="https://github.com/akshayabharathib/HAVOXAI" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-white/10 text-sm text-white hover:bg-white/15">GitHub</a>
-              <a href="https://havoxai.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#d4a853] text-[#14100c] text-sm font-semibold hover:bg-[#e1ba6c]">Live Demo</a>
+            <div class="flex flex-wrap gap-3 pt-6 mt-6 border-t border-slate-800">
+              <a href="https://github.com/akshayabharathib/HAVOXAI" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 text-sm text-white hover:bg-slate-700 transition">GitHub</a>
+              <a href="https://havoxai.in" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-sky-400 text-slate-950 text-sm font-semibold hover:bg-sky-300 transition">Live Demo</a>
             </div>
           </article>
 
-          <article class="surface-card rounded-2xl p-7 flex flex-col justify-between">
+          <article class="card rounded-2xl p-7 flex flex-col justify-between">
             <div class="space-y-3">
-              <p class="text-xs uppercase tracking-widest text-[#d4a853]">NLP &amp; Model Infrastructure</p>
+              <p class="text-xs uppercase tracking-widest text-sky-400 font-medium">NLP &amp; Model Infrastructure</p>
               <h3 class="text-2xl font-bold text-white">Project-SLM</h3>
-              <p class="text-sm text-[#cfc6b7] leading-relaxed">
+              <p class="text-sm text-slate-300 leading-relaxed">
                 Custom tokenization and training pipeline developed with automated unit testing and reproducible configuration for multilingual text.
               </p>
             </div>
-            <div class="flex flex-wrap gap-3 pt-6 mt-6 border-t border-[#d4a853]/15">
-              <a href="https://github.com/rathishr-06/Project-SLM" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-white/10 text-sm text-white hover:bg-white/15">GitHub</a>
+            <div class="flex flex-wrap gap-3 pt-6 mt-6 border-t border-slate-800">
+              <a href="https://github.com/rathishr-06/Project-SLM" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 text-sm text-white hover:bg-slate-700 transition">GitHub</a>
             </div>
           </article>
         </div>
@@ -230,47 +238,47 @@
     <section id="experience" class="py-20 px-5 sm:px-8 reveal">
       <div class="max-w-7xl mx-auto">
         <div class="mb-10">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">Experience</p>
-          <h2 class="font-serif text-3xl font-bold text-white mt-1">Internships &amp; Simulations</h2>
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">Experience</p>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Internships &amp; Simulations</h2>
         </div>
 
         <div class="grid md:grid-cols-2 gap-5">
-          <div class="surface-card rounded-2xl p-6 space-y-2">
+          <div class="card rounded-2xl p-6 space-y-2">
             <div class="flex justify-between gap-2">
               <h3 class="font-bold text-white text-lg">Quantum Qlabs</h3>
-              <span class="text-xs text-[#d4a853]">Jul 2026 &ndash; Present</span>
+              <span class="text-xs text-sky-400">Jul 2026 &ndash; Present</span>
             </div>
-            <p class="text-sm text-[#cfc6b7]">Generative AI Intern &mdash; RAG pipelines and AI backend workflows.</p>
+            <p class="text-sm text-slate-300">Generative AI Intern &mdash; RAG pipelines and AI backend workflows.</p>
           </div>
 
-          <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="card rounded-2xl p-6 space-y-3">
             <div class="flex justify-between gap-2">
               <h3 class="font-bold text-white text-lg">Tata iQ (Forage)</h3>
-              <span class="text-xs text-[#d4a853]">Jul 2026</span>
+              <span class="text-xs text-sky-400">Jul 2026</span>
             </div>
-            <p class="text-sm text-[#cfc6b7]">Data Analytics &amp; GenAI Simulation &mdash; exploratory analysis and risk modeling.</p>
-            <button type="button" onclick="openCustomCert({ title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Tata iQ / Forage', date: 'July 10, 2026', fileUrl: './tata-iq.jpg' })" class="px-3.5 py-1.5 rounded-lg bg-[#d4a853]/15 text-[#f3d79c] text-xs font-medium">View Certificate</button>
+            <p class="text-sm text-slate-300">Data Analytics &amp; GenAI Simulation &mdash; exploratory analysis and risk modeling.</p>
+            <button type="button" onclick="openCustomCert({ title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Tata iQ / Forage', date: 'July 10, 2026', fileUrl: './tata-iq.jpg' })" class="px-3.5 py-1.5 rounded-lg bg-sky-400/15 text-sky-300 text-xs font-medium hover:bg-sky-400/25 transition">View Certificate</button>
           </div>
 
-          <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="card rounded-2xl p-6 space-y-3">
             <div class="flex justify-between gap-2">
               <h3 class="font-bold text-white text-lg">Ether Infotech</h3>
-              <span class="text-xs text-[#d4a853]">Jun &ndash; Jul 2026</span>
+              <span class="text-xs text-sky-400">Jun &ndash; Jul 2026</span>
             </div>
-            <p class="text-sm text-[#cfc6b7]">Generative AI &amp; Web Development Intern &mdash; Rated Excellent.</p>
-            <button type="button" onclick="openCustomCert({ title: 'Generative AI Internship Certificate', issuer: 'Ether Infotech', date: '15 Jun &ndash; 30 Jun 2026', fileUrl: './ether-infotech.jpg' })" class="px-3.5 py-1.5 rounded-lg bg-[#d4a853]/15 text-[#f3d79c] text-xs font-medium">View Certificate</button>
+            <p class="text-sm text-slate-300">Generative AI &amp; Web Development Intern &mdash; Rated Excellent.</p>
+            <button type="button" onclick="openCustomCert({ title: 'Generative AI Internship Certificate', issuer: 'Ether Infotech', date: '15 Jun &ndash; 30 Jun 2026', fileUrl: './ether-infotech.jpg' })" class="px-3.5 py-1.5 rounded-lg bg-sky-400/15 text-sky-300 text-xs font-medium hover:bg-sky-400/25 transition">View Certificate</button>
           </div>
 
-          <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="card rounded-2xl p-6 space-y-3">
             <div class="flex justify-between gap-2">
               <h3 class="font-bold text-white text-lg">NoviTech R&amp;D</h3>
-              <span class="text-xs text-[#d4a853]">Sep &ndash; Oct 2025</span>
+              <span class="text-xs text-sky-400">Sep &ndash; Oct 2025</span>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openCustomCert({ title: 'AI Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-ai.pdf' })" class="px-3 py-1 rounded-lg bg-white/10 text-xs text-[#f3d79c]">AI</button>
-              <button type="button" onclick="openCustomCert({ title: 'ML Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-ml.pdf' })" class="px-3 py-1 rounded-lg bg-white/10 text-xs text-[#f3d79c]">ML</button>
-              <button type="button" onclick="openCustomCert({ title: 'Data Analytics Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-da.pdf' })" class="px-3 py-1 rounded-lg bg-white/10 text-xs text-[#f3d79c]">Data Analytics</button>
-              <button type="button" onclick="openCustomCert({ title: '30-Day MasterClass', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-masterclass.pdf' })" class="px-3 py-1 rounded-lg bg-white/10 text-xs text-[#f3d79c]">MasterClass</button>
+              <button type="button" onclick="openCustomCert({ title: 'AI Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-ai.pdf' })" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-sky-300 hover:bg-slate-700 transition">AI</button>
+              <button type="button" onclick="openCustomCert({ title: 'ML Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-ml.pdf' })" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-sky-300 hover:bg-slate-700 transition">ML</button>
+              <button type="button" onclick="openCustomCert({ title: 'Data Analytics Internship', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-da.pdf' })" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-sky-300 hover:bg-slate-700 transition">Data Analytics</button>
+              <button type="button" onclick="openCustomCert({ title: '30-Day MasterClass', issuer: 'NoviTech R&D', date: 'Sep&ndash;Oct 2025', fileUrl: './novitech-masterclass.pdf' })" class="px-3 py-1 rounded-lg bg-slate-800 text-xs text-sky-300 hover:bg-slate-700 transition">MasterClass</button>
             </div>
           </div>
         </div>
@@ -282,29 +290,29 @@
       <div class="max-w-7xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">Skills</p>
-            <h2 class="font-serif text-3xl font-bold text-white mt-1">Core Capabilities</h2>
+            <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">Skills</p>
+            <h2 class="font-display text-3xl font-bold text-white mt-1">Core Capabilities</h2>
           </div>
           <div id="skill-filters" class="flex flex-wrap gap-2 text-xs">
-            <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full border border-[#d4a853]/25 text-[#cfc6b7]">All</button>
-            <button data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full border border-[#d4a853]/25 text-[#cfc6b7]">AI &amp; ML</button>
-            <button data-filter="backend" class="filter-btn px-3.5 py-1.5 rounded-full border border-[#d4a853]/25 text-[#cfc6b7]">Backend &amp; Data</button>
-            <button data-filter="cs" class="filter-btn px-3.5 py-1.5 rounded-full border border-[#d4a853]/25 text-[#cfc6b7]">Core CS</button>
+            <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-300">All</button>
+            <button data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-300">AI &amp; ML</button>
+            <button data-filter="backend" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-300">Backend &amp; Data</button>
+            <button data-filter="cs" class="filter-btn px-3.5 py-1.5 rounded-full border border-slate-700 text-slate-300">Core CS</button>
           </div>
         </div>
 
         <div id="skills-grid" class="grid md:grid-cols-3 gap-5">
-          <div class="skill-card surface-card rounded-2xl p-6" data-category="ai">
+          <div class="skill-card card rounded-2xl p-6" data-category="ai">
             <h3 class="font-bold text-white mb-3">AI &amp; ML</h3>
-            <p class="text-sm text-[#cfc6b7]">LLMs, RAG, SLMs, Embeddings, OCR, Machine Learning</p>
+            <p class="text-sm text-slate-300">LLMs, RAG, SLMs, Embeddings, OCR, Machine Learning</p>
           </div>
-          <div class="skill-card surface-card rounded-2xl p-6" data-category="backend">
+          <div class="skill-card card rounded-2xl p-6" data-category="backend">
             <h3 class="font-bold text-white mb-3">Backend &amp; Data</h3>
-            <p class="text-sm text-[#cfc6b7]">Python, FastAPI, Flask, React.js, ChromaDB, PostgreSQL, MySQL, Git</p>
+            <p class="text-sm text-slate-300">Python, FastAPI, Flask, React.js, ChromaDB, PostgreSQL, MySQL, Git</p>
           </div>
-          <div class="skill-card surface-card rounded-2xl p-6" data-category="cs">
+          <div class="skill-card card rounded-2xl p-6" data-category="cs">
             <h3 class="font-bold text-white mb-3">Core CS</h3>
-            <p class="text-sm text-[#cfc6b7]">Object-Oriented Programming, Data Structures &amp; Algorithms, DBMS, SQL</p>
+            <p class="text-sm text-slate-300">Object-Oriented Programming, Data Structures &amp; Algorithms, DBMS, SQL</p>
           </div>
         </div>
       </div>
@@ -314,8 +322,8 @@
     <section id="achievements" class="py-20 px-5 sm:px-8 reveal">
       <div class="max-w-7xl mx-auto">
         <div class="mb-8">
-          <p class="text-xs uppercase tracking-[0.22em] text-[#d4a853]">Certifications</p>
-          <h2 class="font-serif text-3xl font-bold text-white mt-1">Achievements &amp; Credentials</h2>
+          <p class="text-xs uppercase tracking-[0.2em] text-sky-400 font-semibold">Certifications</p>
+          <h2 class="font-display text-3xl font-bold text-white mt-1">Achievements &amp; Credentials</h2>
         </div>
         <div id="certificates-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -323,15 +331,15 @@
   </main>
 
   <!-- Contact -->
-  <footer id="contact" class="border-t border-[#d4a853]/15 py-14 px-5 sm:px-8">
+  <footer id="contact" class="border-t border-slate-800/80 py-14 px-5 sm:px-8">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <h2 class="font-serif text-xl font-bold text-white">Isha Shiniha M</h2>
-        <p class="text-sm text-[#a89f91]">Tirunelveli, Tamil Nadu &bull; <a href="tel:6369357797" class="hover:text-[#f3d79c]">6369357797</a></p>
+        <h2 class="font-display text-xl font-bold text-white">Isha Shiniha M</h2>
+        <p class="text-sm text-slate-400">Tirunelveli, India &bull; <a href="tel:6369357797" class="hover:text-sky-300">6369357797</a></p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a href="mailto:ishashiniha0007@gmail.com" class="surface-card px-4 py-2.5 rounded-full text-sm text-[#f5f1e8]">ishashiniha0007@gmail.com</a>
-        <button id="copy-email-btn" class="px-4 py-2.5 rounded-full bg-[#d4a853] text-[#14100c] text-sm font-semibold hover:bg-[#e1ba6c]">
+        <a href="mailto:ishashiniha0007@gmail.com" class="card px-4 py-2.5 rounded-full text-sm text-white">ishashiniha0007@gmail.com</a>
+        <button id="copy-email-btn" class="px-4 py-2.5 rounded-full bg-sky-400 text-slate-950 text-sm font-semibold hover:bg-sky-300 transition">
           <span id="copy-text">Copy Email</span>
         </button>
       </div>
@@ -340,24 +348,24 @@
 
   <!-- Certificate Modal -->
   <div id="cert-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="w-full max-w-4xl surface-card rounded-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#d4a853]/20">
+    <div class="w-full max-w-4xl card rounded-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-slate-800">
         <div>
-          <span id="modal-cert-date" class="text-xs text-[#d4a853]"></span>
+          <span id="modal-cert-date" class="text-xs text-sky-400"></span>
           <h3 id="modal-cert-title" class="text-lg font-bold text-white"></h3>
-          <p id="modal-cert-issuer" class="text-xs text-[#a89f91]"></p>
+          <p id="modal-cert-issuer" class="text-xs text-slate-400"></p>
         </div>
-        <button id="close-cert-modal" aria-label="Close modal" class="p-2 rounded-lg text-[#cfc6b7] hover:bg-white/10">
+        <button id="close-cert-modal" aria-label="Close modal" class="p-2 rounded-lg text-slate-300 hover:bg-white/10">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div class="p-5 overflow-y-auto flex-1 flex items-center justify-center bg-[#0c0907]">
+      <div class="p-5 overflow-y-auto flex-1 flex items-center justify-center bg-[#060a14]">
         <img id="modal-cert-img" src="" alt="Certificate Preview" class="hidden max-h-[65vh] object-contain rounded-lg" />
         <iframe id="modal-cert-pdf" src="" title="Certificate PDF Preview" class="hidden w-full h-[65vh] rounded-lg bg-white"></iframe>
       </div>
-      <div class="px-6 py-3.5 border-t border-[#d4a853]/20 flex items-center justify-between gap-3">
-        <a id="modal-open-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-[#d4a853] text-[#14100c] text-xs font-semibold">Open in New Tab</a>
-        <label class="cursor-pointer px-3.5 py-2 rounded-lg surface-card text-xs text-[#f5f1e8]">
+      <div class="px-6 py-3.5 border-t border-slate-800 flex items-center justify-between gap-3">
+        <a id="modal-open-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-sky-400 text-slate-950 text-xs font-semibold">Open in New Tab</a>
+        <label class="cursor-pointer px-3.5 py-2 rounded-lg card text-xs text-white">
           Preview Local File
           <input type="file" id="cert-file-input" accept="image/*,.pdf" class="hidden" />
         </label>
@@ -414,13 +422,13 @@
 
     const certsGrid = document.getElementById('certificates-grid');
     certsGrid.innerHTML = certificates.map(c => `
-      <button type="button" data-id="${c.id}" class="cert-card surface-card rounded-2xl p-5 text-left flex flex-col justify-between gap-3 cursor-pointer">
+      <button type="button" data-id="${c.id}" class="cert-card card rounded-2xl p-5 text-left flex flex-col justify-between gap-3 cursor-pointer">
         <div>
-          <p class="text-xs text-[#d4a853]">${c.date}</p>
+          <p class="text-xs text-sky-400">${c.date}</p>
           <h3 class="font-bold text-white mt-1">${c.title}</h3>
-          <p class="text-xs text-[#a89f91] mt-1">${c.issuer}</p>
+          <p class="text-xs text-slate-400 mt-1">${c.issuer}</p>
         </div>
-        <span class="text-xs text-[#f3d79c] font-medium inline-flex items-center gap-1.5">View Certificate <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+        <span class="text-xs text-sky-300 font-medium inline-flex items-center gap-1.5">View Certificate <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
       </button>
     `).join('');
 
